@@ -1,7 +1,7 @@
 import type { AppObject } from '../types/app';
 
 // Links de páginas de apps
-import ComputationalLogic from '../pages/apps/computational-logic';
+// import ComputationalLogic from '../pages/apps/computational-logic';
 
 export const APPS: AppObject[] = [
   {
