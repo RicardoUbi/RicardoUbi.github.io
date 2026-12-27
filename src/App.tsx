@@ -8,6 +8,7 @@ import Sobre from './pages/about';
 import Portfolio from './pages/portfolio';
 import Documentos from './pages/documents';
 import DocumentPage from './pages/documents/document-details';
+import AppsPage from './pages/apps'
 
 export default function App() {
   return (
@@ -19,6 +20,8 @@ export default function App() {
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/documentos" element={<Documentos />} />
           <Route path="/documentos/:docId" element={<DocumentPage />} />
+          <Route path="/apps" element={<AppsPage />} />
+          <Route path="/apps/:appId" element={<AppsPage />} />
           <Route path="*" element={<h1>Página não encontrada</h1>} />
         </Routes>
       </Layout>

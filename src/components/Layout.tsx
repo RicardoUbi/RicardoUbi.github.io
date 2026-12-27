@@ -1,6 +1,6 @@
 import { Title, Text, Container, Group, Anchor, Stack, Box, Burger, Drawer, Menu, ActionIcon } from '@mantine/core';
 import '@mantine/core/styles.css';
-import { IconBriefcase, IconHome, IconNotebook, IconUser, IconWorld } from '@tabler/icons-react';
+import { IconApps, IconBriefcase, IconHome, IconNotebook, IconUser, IconWorld } from '@tabler/icons-react';
 import { type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useDisclosure, useMediaQuery } from '@mantine/hooks';
@@ -30,6 +30,7 @@ export default function Layout({ children }: LayoutProps) {
         { label: t('nav.about'), icon: IconUser, href: '/sobre' },
         { label: t('nav.portfolio'), icon: IconBriefcase, href: '/portfolio' },
         { label: t('nav.docs'), icon: IconNotebook, href: '/documentos' },
+        { label: t('nav.apps'), icon: IconApps, href: '/apps' },
     ];
 
     const renderNavItems = () => navItems.map((item) => {

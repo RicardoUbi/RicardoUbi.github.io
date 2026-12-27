@@ -3,30 +3,73 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main, main-react]
+  workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build_site:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout site
         uses: actions/checkout@v4
 
-      - name: Install Node.js
+      - name: Setup Node.js (site)
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: 'npm'
 
-      - name: Install dependencies
+      - name: Install dependencies (site)
         run: npm install
 
-      - name: Build
+      - name: Build site
         run: npm run build
+
+      # App "Análise de Curso": fonte em CIC-UFRGS/apps/analise-curso,
+      # publicado em /apps/analise-curso/.
+      - name: Checkout Análise de Curso
+        uses: actions/checkout@v4
+        with:
+          repository: RicardoUbi/CIC-UFRGS
+          ref: main
+          path: .analise-curso
+          token: ${{ secrets.CIC_UFRGS_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Setup Node.js (Análise de Curso)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+          cache-dependency-path: .analise-curso/apps/analise-curso/package-lock.json
+
+      - name: Install dependencies (Análise de Curso)
+        working-directory: .analise-curso/apps/analise-curso
+        run: npm ci
+
+      - name: Build Análise de Curso
+        working-directory: .analise-curso/apps/analise-curso
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL || secrets.VITE_API_URL }}
+        run: |
+          if [ -z "$VITE_API_URL" ]; then
+            echo "::error::Defina a variável de repositório VITE_API_URL com a URL da API."
+            exit 1
+          fi
+          npm run build
+
+      - name: Copy Análise de Curso into dist
+        run: |
+          mkdir -p dist/apps/analise-curso
+          cp -R .analise-curso/apps/analise-curso/frontend/dist/. dist/apps/analise-curso/
 
       - name: Upload Artifacts
         uses: actions/upload-pages-artifact@v3

@@ -4,6 +4,7 @@
     "about": "Sobre",
     "portfolio": "Portfolio",
     "docs": "Documentos",
+    "apps": "Apps",
     "menu": "MENU"
   },
   "footer": {
@@ -43,6 +44,20 @@
   "documents-page": {
     "title": "Documentos e Notas",
     "search-placeholder": "Filtrar documentos..."
+  },
+  "apps-page": {
+    "title": "Apps",
+    "open": "Abrir app"
+  },
+  "apps-data": {
+    "analise-curso": {
+      "title": "Análise de Curso",
+      "description": "Acompanhe créditos, pré-requisitos e o plano de estudos do seu curso da UFRGS, com histórico, agenda semanal e backups sincronizados."
+    },
+    "logica-computacao": {
+      "title": "Lógica para Computação",
+      "description": "Ferramentas para estudar lógica proposicional, começando pela tabela-verdade e por exercícios de dedução natural."
+    }
   },
   "projects-data": {
     "falcon-seguros": {

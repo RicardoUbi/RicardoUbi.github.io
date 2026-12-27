@@ -1,73 +1,58 @@
-# React + TypeScript + Vite
+# ricardoubi.github.io
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site pessoal em React + Vite + Mantine e hub de apps publicados em `/apps/`.
 
-Currently, two official plugins are available:
+## Apps
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- `https://ricardoubi.github.io/apps` — catálogo de apps (aba **Apps** no menu).
+- `https://ricardoubi.github.io/apps/<slug>/` — app estático vindo de outro repositório.
+- `https://ricardoubi.github.io/apps/<appId>` — app interno da SPA (ex.: `logica-computacao`).
 
-## React Compiler
+Cada app externo é copiado para `dist/apps/<slug>/` durante o deploy. O build do app deve usar caminhos relativos (`base: './'` no Vite) ou `base: '/apps/<slug>/'`, para que os assets funcionem dentro da subpasta.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Deploy (GitHub Actions)
 
-## Expanding the ESLint configuration
+O workflow `.github/workflows/deploy.yml` roda em push para `main`/`main-react` e também manualmente (`workflow_dispatch`). Ele:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. builda o site para `dist/`;
+2. clona `RicardoUbi/CIC-UFRGS` (`main`), instala as dependências de `apps/analise-curso`, roda o build do frontend e copia `frontend/dist` para `dist/apps/analise-curso/`;
+3. publica `dist/` no GitHub Pages.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Configuração necessária no repositório `RicardoUbi.github.io`:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Settings → Secrets and variables → Actions → Variables**: crie `VITE_API_URL` com a URL da API (um secret de mesmo nome também funciona).
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+O repositório `CIC-UFRGS` é público, então o checkout usa o token padrão do Actions. A secret `CIC_UFRGS_TOKEN` é opcional, caso o repositório vire privado.
+
+> Alerta: o workflow busca o código do app no branch `main` de `CIC-UFRGS`. As alterações do app precisam estar commitadas e enviadas para lá antes do deploy.
+>
+> Alterações feitas apenas no `CIC-UFRGS` não disparam este workflow. Depois de atualizar o app, rode o deploy manualmente em **Actions → Deploy to GitHub Pages → Run workflow** (ou faça um push neste repositório).
+
+## Adicionar outro app externo
+
+Exemplo para publicar um app em `/apps/pybusiness/`:
+
+1. No `.github/workflows/deploy.yml`, adicione um bloco que clone o repositório do app, rode o build e copie o resultado para `dist/apps/pybusiness/`.
+2. Cadastre o app em `src/constants/apps-data.tsx`:
+
+```tsx
+{
+  id: 'pybusiness',
+  date: '01/01/2027',
+  category: 'util',
+  href: '/apps/pybusiness/',
+  external: true,
+}
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+3. Adicione título e descrição em `src/locales/pt.json` e `src/locales/en.json` em `apps-data.pybusiness`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Apps internos da SPA continuam usando `href: '/apps/<id>'` e `index: <Componente />`, sem `external`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Desenvolvimento
+
+```bash
+npm install
+npm start
+npm run build
 ```

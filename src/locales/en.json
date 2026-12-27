@@ -4,6 +4,7 @@
     "about": "About",
     "portfolio": "Portfolio",
     "docs": "Documents",
+    "apps": "Apps",
     "menu": "MENU"
   },
   "footer": {
@@ -43,6 +44,20 @@
   "documents-page": {
     "title": "Documents and Notes",
     "search-placeholder": "Filter documents..."
+  },
+  "apps-page": {
+    "title": "Apps",
+    "open": "Open app"
+  },
+  "apps-data": {
+    "analise-curso": {
+      "title": "Course Analysis",
+      "description": "Track credits, prerequisites, and your UFRGS course study plan, with history, weekly schedule, and synced backups."
+    },
+    "logica-computacao": {
+      "title": "Logic for Computing",
+      "description": "Tools for studying propositional logic, starting with truth tables and natural deduction exercises."
+    }
   },
   "projects-data": {
     "falcon-seguros": {
