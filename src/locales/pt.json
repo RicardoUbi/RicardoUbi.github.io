@@ -8,7 +8,7 @@
     "menu": "MENU"
   },
   "footer": {
-    "copy": "Copyright 2026 © Ricardo Ubirajara - Todos os direitos reservados"
+    "copy": "Copyright 2027 © Ricardo Ubirajara - Todos os direitos reservados"
   },
   "introduction-section": {
     "role": "Software Developer",
@@ -60,6 +60,10 @@
     }
   },
   "projects-data": {
+    "analise-curso-ufrgs": {
+      "title": "Análise de Curso UFRGS",
+      "description": "Plataforma para acompanhamento de créditos, plano de progresso de curso da UFRGS, com histórico, agenda semanal e backups sincronizados. Desenvolvida com React, TypeScript e Node.js."
+    },
     "falcon-seguros": {
       "title": "Falcon Seguros: Seguro Viagem",
       "description": "Plataforma comercial de seguros de viagem em produção. Desenvolvida com React, TypeScript e Node.js, focando em performance, SEO avançado e estratégias de conversão de leads."
@@ -92,7 +96,7 @@
       "title": "Estudo de Interface Spotify",
       "description": "Clone de interface focado em pixel-perfect design e UX. Implementa funcionalidades de busca e navegação dinâmica integrando conceitos de frontend moderno e APIs."
     },
-    "river-inf": {
+    "river-inf-ufrgs": {
       "title": "River-INF: Estudo de Engine",
       "description": "Um shooter vertical clássico desenvolvido em C com Raylib para a UFRGS. Implementa persistência de dados binários, lógica modular e gerenciamento de estados de jogo."
     }

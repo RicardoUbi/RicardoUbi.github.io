@@ -8,7 +8,7 @@
     "menu": "MENU"
   },
   "footer": {
-    "copy": "Copyright 2026 © Ricardo Ubirajara - All rights reserved"
+    "copy": "Copyright 2027 © Ricardo Ubirajara - All rights reserved"
   },
   "introduction-section": {
     "role": "Software Developer",
@@ -60,6 +60,10 @@
     }
   },
   "projects-data": {
+    "analise-curso-ufrgs": {
+      "title": "Course Analysis UFRGS",
+      "description": "Platform for tracking credits and degree progress at UFRGS, featuring academic history, weekly schedule, and synced backups. Built with React, TypeScript, and Node.js."
+    },
     "falcon-seguros": {
       "title": "Falcon Seguros: Travel Insurance",
       "description": "A commercial travel insurance platform in production. Developed with React, TypeScript, and Node.js, focusing on performance, advanced SEO, and lead conversion strategies."
@@ -92,7 +96,7 @@
       "title": "Spotify Interface Study",
       "description": "Interface clone focused on pixel-perfect design and UX. Implements search and dynamic navigation functionalities, integrating modern frontend concepts and APIs."
     },
-    "river-inf": {
+    "river-inf-ufrgs": {
       "title": "River-INF: Engine Study",
       "description": "A classic vertical shooter developed in C with Raylib for UFRGS. Implements binary data persistence, modular logic, and game state management."
     }

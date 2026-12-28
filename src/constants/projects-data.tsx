@@ -1,3 +1,4 @@
+import courseAnalysisImg from '../assets/portfolio/projeto-analise-curso.gif'
 import falconImg from '../assets/portfolio/projeto-falconseguros.png'
 import onlineChatImg from '../assets/portfolio/projeto-chat.gif'
 import imageClassifierImg from '../assets/portfolio/projeto-machine-cat.png'
@@ -9,6 +10,14 @@ import spotifyStudyImg from '../assets/portfolio/projeto-spotify.gif'
 import riverInfImg from '../assets/portfolio/projeto-raid-inf.gif'
 
 export const PROJECTS = [
+    {
+        id: "analise-curso-ufrgs",
+        title: 'Course Analysis UFRGS',
+        category: 'Web Full Stack',
+        description: 'Plataforma para acompanhamento de créditos, plano de progresso de curso da UFRGS, com histórico, agenda semanal e backups sincronizados. Desenvolvida com React, TypeScript e Node.js.',
+        image: courseAnalysisImg,
+        link: 'https://github.com/RicardoUbi/CIC-UFRGS/tree/main/apps/analise-curso'
+    },
     {
         id: "falcon-seguros",
         title: 'Falcon Seguros: Travel Insurance',
@@ -74,7 +83,7 @@ export const PROJECTS = [
         link: 'https://github.com/RicardoUbi/FrontEnd-Collection/tree/master/Spotify'
     },
     {
-        id: "river-inf",
+        id: "river-inf-ufrgs",
         title: 'River-INF: Engine Study',
         category: 'Low-Level Programming',
         description: 'Um shooter vertical clássico desenvolvido em C com Raylib para a UFRGS. Implementa persistência de dados binários, lógica modular e gerenciamento de estados de jogo.',
